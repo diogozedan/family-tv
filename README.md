@@ -9,4 +9,6 @@ Living-room TV dashboard: Family calendar (Today, then Coming up), a rotating ph
   (`apps-script/Photos.gs`, added alongside Code.gs). They change every 15 seconds in random order.
 - Weather comes straight from [Open-Meteo](https://open-meteo.com/) (free, no key).
 
+Christmas theme: on automatically Nov 15 – Jan 6; `?xmas=0` turns it off, `?xmas=1` forces it on.
+
 Open on the TV: `https://diogozedan.github.io/family-tv/?k=<key>`
