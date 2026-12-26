@@ -198,6 +198,46 @@
   .sleigh svg { display: block; width: 100%; height: auto; animation: bob 2.2s ease-in-out infinite; }
   @keyframes fly { 0% { transform: translateX(-26vw); } 20%, 100% { transform: translateX(104vw); } }
   @keyframes bob { 0%, 100% { transform: translateY(-.5vh); } 50% { transform: translateY(.7vh); } }
+
+  /* ---------- Brazil trip theme ----------
+     On until Feb 6 2027 (takes over from Christmas). ?trip=0 turns it off, ?trip=1 forces it on. */
+  .tp { display: none; }
+  html.trip .tp { display: block; }
+  html.trip body { background: linear-gradient(180deg, #0b3a5c 0%, #14648a 34%, #2a93a3 68%, #7fc4bd 100%); }
+  html.trip .wrap { position: relative; z-index: 1; padding-bottom: 5vh; }
+  html.trip .col, html.trip .fc { background: rgba(6,28,44,.76); border-color: rgba(255,255,255,.14); }
+  html.trip .col.today, html.trip .fc.today { border-color: #ff9d6c; background: rgba(62,34,38,.84); }
+  html.trip .col.later { border-color: #5fe0cc; background: rgba(5,48,56,.82); }
+  html.trip .col.later .col-date { color: #ffe08a; text-transform: none; letter-spacing: 0; font-size: 1.3vw; font-weight: 800; white-space: nowrap; }
+  html.trip .col-title { white-space: nowrap; }
+  html.trip .col.today .col-title { color: #ffb48a; }
+  html.trip #date, html.trip #ampm, html.trip .now-sub { color: #d5ecf2; }
+  html.trip .ev-time, html.trip .col-date, html.trip .dayhead, html.trip .fc-feels { color: #a9c6d1; }
+  html.trip .ev.live .ev-time, html.trip .ev.allday .ev-time { color: var(--accent); }
+  html.trip .ev-loc, html.trip .fc-pop.dry, html.trip .empty { color: #86a7b5; }
+  html.trip #status { color: #5d4a2a; }
+  html.trip .family .f1 { color: #ffe08a; text-shadow: 0 .35vh 0 rgba(3,30,48,.6); }
+  /* Christ the Redeemer on Corcovado, and a palm, either side of the title */
+  .rio  { position: absolute; right: 100%; bottom: -1.6vh; width: 11.4vw; margin-right: .2vw; }
+  .palm1 { position: absolute; left: 100%; bottom: -1.2vh; width: 7.4vw; margin-left: 1vw; }
+  /* photo tile framed like the Copacabana promenade waves */
+  html.trip .col.photos { border: 0; padding: .65vw; }
+  html.trip .col.photos .frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+  html.trip .ph, html.trip .ph-empty { inset: .65vw; border-radius: .7vw; overflow: hidden; background: #0a0d12; z-index: 1; }
+  /* beach along the bottom, behind the forecast */
+  .beach { position: fixed; left: 0; bottom: 0; width: 100vw; height: 15vh; z-index: 0; pointer-events: none; overflow: hidden; }
+  .beach svg { position: absolute; left: 0; bottom: 0; height: 100%; width: 200vw; }
+  .beach .sea1 { animation: tide 18s linear infinite; }
+  .beach .sea2 { animation: tide 11s linear infinite reverse; }
+  @keyframes tide { 0% { transform: translateX(0); } 100% { transform: translateX(-100vw); } }
+  .corner { position: fixed; bottom: 1vh; width: 6.6vw; z-index: 2; pointer-events: none; }
+  .corner.l { left: -1.6vw; } .corner.r { right: -1.6vw; transform: scaleX(-1); }
+  .sun { position: fixed; top: -5vw; right: 33.5vw; width: 13vw; height: 13vw; z-index: 0; border-radius: 50%;
+         background: radial-gradient(circle, #fff1b8 0 30%, #ffc75a 45%, rgba(255,170,80,.28) 58%, transparent 70%); }
+  /* a plane to Brazil crosses the top every 80s */
+  .plane { position: fixed; top: .4vh; left: 0; width: 19vw; z-index: 4; pointer-events: none;
+           will-change: transform; transform: translateX(-30vw); animation: fly 80s linear 6s infinite; }
+  .plane svg { display: block; width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -245,6 +285,43 @@
     <path d="M136 44 L150 34" stroke="#d32f2f" stroke-width="7" stroke-linecap="round"/><circle cx="152" cy="33" r="4" fill="#fff"/>
   </svg>
 </div>
+<div class="sun tp"></div>
+<div class="beach tp" aria-hidden="true">
+  <svg class="sea2" viewBox="0 0 3840 160" preserveAspectRatio="none"><path fill="#1f8fa8" d="M0 40 Q240 5 480 40 T960 40 T1440 40 T1920 40 T2400 40 T2880 40 T3360 40 T3840 40 V160 H0Z"/></svg>
+  <svg class="sea1" viewBox="0 0 3840 160" preserveAspectRatio="none"><path fill="#46bfc4" stroke="#eafffb" stroke-width="5" d="M0 70 Q160 45 320 70 T640 70 T960 70 T1280 70 T1600 70 T1920 70 T2240 70 T2560 70 T2880 70 T3200 70 T3520 70 T3840 70 V160 H0Z"/></svg>
+  <svg style="width:100vw" viewBox="0 0 1920 160" preserveAspectRatio="none"><path fill="#ecd29a" d="M0 104 Q300 84 640 106 T1280 100 T1920 98 V160 H0Z"/><path fill="#dcbc7e" d="M0 140 Q480 122 960 142 T1920 136 V160 H0Z"/></svg>
+</div>
+<svg class="corner l tp" viewBox="0 0 100 130" aria-hidden="true">
+  <path d="M44 130 Q48 82 58 42 L66 44 Q56 86 57 130Z" fill="#8a5a34"/>
+  <path d="M46 114 H57 M47 98 H57 M49 82 H58 M52 67 H61 M55 54 H63" stroke="#6b4325" stroke-width="2.5"/>
+  <g fill="#2fae66">
+    <path d="M62 42 Q34 20 2 50 Q32 36 62 46Z"/><path d="M62 42 Q52 8 16 12 Q44 20 60 46Z"/>
+    <path d="M62 42 Q72 6 98 12 Q76 20 65 46Z"/><path d="M62 42 Q92 26 99 58 Q84 40 63 48Z"/>
+  </g>
+  <g fill="#23915a"><path d="M62 42 Q36 40 24 72 Q42 50 63 49Z"/><path d="M62 42 Q84 46 86 76 Q76 52 61 49Z"/></g>
+  <circle cx="57" cy="47" r="5" fill="#7a4a22"/><circle cx="66" cy="49" r="5" fill="#8d5728"/>
+</svg>
+<svg class="corner r tp" viewBox="0 0 100 130" aria-hidden="true">
+  <path d="M44 130 Q48 82 58 42 L66 44 Q56 86 57 130Z" fill="#8a5a34"/>
+  <path d="M46 114 H57 M47 98 H57 M49 82 H58 M52 67 H61 M55 54 H63" stroke="#6b4325" stroke-width="2.5"/>
+  <g fill="#2fae66">
+    <path d="M62 42 Q34 20 2 50 Q32 36 62 46Z"/><path d="M62 42 Q52 8 16 12 Q44 20 60 46Z"/>
+    <path d="M62 42 Q72 6 98 12 Q76 20 65 46Z"/><path d="M62 42 Q92 26 99 58 Q84 40 63 48Z"/>
+  </g>
+  <g fill="#23915a"><path d="M62 42 Q36 40 24 72 Q42 50 63 49Z"/><path d="M62 42 Q84 46 86 76 Q76 52 61 49Z"/></g>
+  <circle cx="57" cy="47" r="5" fill="#7a4a22"/><circle cx="66" cy="49" r="5" fill="#8d5728"/>
+</svg>
+<div class="plane tp" aria-hidden="true">
+  <svg viewBox="0 0 380 70">
+    <path d="M0 24 H190 L180 37 L190 50 H0 L12 37Z" fill="#009c3b" stroke="#ffdf00" stroke-width="3"/>
+    <text x="100" y="43" text-anchor="middle" font-size="16.5" font-weight="800" fill="#ffdf00">Brazil, here we come!</text>
+    <path d="M190 37 H258" stroke="#fff" stroke-width="1.5"/>
+    <path d="M262 30 H340 Q372 33 374 40 Q372 47 340 48 H274 Q262 46 262 30Z" fill="#fff"/>
+    <path d="M264 32 L254 8 L268 8 L288 32Z" fill="#ff7a59"/>
+    <path d="M298 42 L280 68 L296 68 L328 42Z" fill="#cfe3ea"/>
+    <path d="M300 37 h5 M312 37 h5 M324 37 h5 M336 37 h5" stroke="#14648a" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+</div>
 <div class="wrap">
   <header>
     <div class="when">
@@ -266,7 +343,51 @@
         <rect x="23" y="25" width="54" height="12" rx="6" fill="#fff"/>
         <circle cx="90" cy="33" r="7" fill="#fff"/>
       </svg>
+      <svg class="rio tp" viewBox="0 -9 220 189" aria-hidden="true">
+        <defs>
+          <linearGradient id="rock" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d847c"/><stop offset=".45" stop-color="#5d5a59"/><stop offset="1" stop-color="#2f3a3d"/></linearGradient>
+          <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d5a48"/><stop offset="1" stop-color="#0c332e"/></linearGradient>
+          <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf7ec"/><stop offset=".55" stop-color="#e4ded0"/><stop offset="1" stop-color="#aeb0ab"/></linearGradient>
+        </defs>
+        <!-- Sugarloaf and the far hills, hazy -->
+        <path d="M0 180 L0 160 C8 156 12 150 17 140 C20 122 27 112 35 113 C44 114 47 128 50 143 C55 156 68 158 82 168 L96 180Z" fill="#4f86a0" opacity=".5"/>
+        <!-- Corcovado: granite summit with a sheer face, forest below -->
+        <path d="M36 180 C58 170 74 154 84 134 C90 120 94 100 103 90 L108 86 L124 86 C131 89 134 96 137 108 C141 124 143 134 152 142 C166 154 190 162 220 180Z" fill="url(#wood)"/>
+        <path d="M90 126 C94 110 97 96 105 88 L108 85 L124 85 C130 89 133 97 135 110 C137 126 139 142 145 158 C136 154 132 146 127 150 C122 138 119 147 113 139 C108 148 101 132 90 126Z" fill="url(#rock)"/>
+        <path d="M109 92 C106 104 106 118 101 130 M119 91 C121 108 118 124 123 141 M128 98 C130 114 130 130 138 150" stroke="#242b2d" stroke-width="1" opacity=".55" fill="none"/>
+        <path d="M103 90 C98 98 95 108 93 118" stroke="#c9bdb0" stroke-width="1.2" opacity=".7" fill="none"/>
+        <path d="M60 172 q6 -9 11 -4 q4 -10 11 -5 q3 -11 10 -8 q6 -6 9 2 q8 -5 10 5 q8 -3 9 6 q9 -5 12 3 q9 -4 12 5 q10 -2 13 8 L60 180Z" fill="#17493c"/>
+        <!-- pedestal -->
+        <path d="M107 86 L109 71 H123 L125 86Z" fill="#4b5052"/><path d="M105 86 H127 V89 H105Z" fill="#6d7272"/>
+        <!-- statue: draped sleeves, flat open hands, bowed head -->
+        <g transform="translate(116 71.5) scale(1.19) translate(-116 -71.5)">
+        <path fill="url(#stone)" d="M112.6 17.5
+          C105 19.5 96 19.8 86 19.6 L83.5 18.8 L80 19.6 L79.6 21.4 L84 22.6 L87 22.6
+          C89 27 92 31.5 96.5 33.2 C101 34 105.5 31.5 109.3 30
+          C109.8 38 110.4 44 110 50 C109.6 58 108.6 65 108.2 71.5 L123.8 71.5
+          C123.4 65 122.4 58 122 50 C121.6 44 122.2 38 122.7 30
+          C126.5 31.5 131 34 135.5 33.2 C140 31.5 143 27 145 22.6 L148 22.6 L152.4 21.4 L152 19.6 L148.5 18.8 L146 19.6
+          C136 19.8 127 19.5 119.4 17.5 C118 16.6 117.6 15.4 117.8 14 L114.2 14 C114.4 15.4 114 16.6 112.6 17.5Z"/>
+        <path d="M116 5 C112.3 5 111.4 8.5 111.6 11.5 C111.7 14 111 15.8 110 17.2 C112 18 113.8 17.2 114.6 15.6 L117.4 15.6 C118.2 17.2 120 18 122 17.2 C121 15.8 120.3 14 120.4 11.5 C120.6 8.5 119.7 5 116 5Z" fill="#c8c4b8"/>
+        <path d="M116 6.4 C114 6.4 113.2 8.4 113.4 10.8 C113.6 13.6 114.8 16 116 16 C117.2 16 118.4 13.6 118.6 10.8 C118.8 8.4 118 6.4 116 6.4Z" fill="url(#stone)"/>
+        <g stroke="#9d9e97" stroke-width=".7" fill="none" stroke-linecap="round">
+          <path d="M113.5 31 C113.8 44 112.4 58 111.4 71 M116.6 36 C116.4 48 116.8 60 116 71 M119 30 C118.4 44 120 58 120.8 71"/>
+          <path d="M111 18.5 C114 23 115 26 116 31 C117 26 118 23 121 18.5"/>
+          <path d="M108 21 C103 24 99 27 96.5 33 M104 22 C101 25 99 29 100 33 M124 21 C129 24 133 27 135.5 33 M128 22 C131 25 133 29 132 33"/>
+        </g>
+        </g>
+      </svg>
       <span class="f1">Zedans</span><span class="f2">Schedule</span>
+      <svg class="palm1 tp" viewBox="0 0 100 130" aria-hidden="true">
+  <path d="M44 130 Q48 82 58 42 L66 44 Q56 86 57 130Z" fill="#8a5a34"/>
+  <path d="M46 114 H57 M47 98 H57 M49 82 H58 M52 67 H61 M55 54 H63" stroke="#6b4325" stroke-width="2.5"/>
+  <g fill="#2fae66">
+    <path d="M62 42 Q34 20 2 50 Q32 36 62 46Z"/><path d="M62 42 Q52 8 16 12 Q44 20 60 46Z"/>
+    <path d="M62 42 Q72 6 98 12 Q76 20 65 46Z"/><path d="M62 42 Q92 26 99 58 Q84 40 63 48Z"/>
+  </g>
+  <g fill="#23915a"><path d="M62 42 Q36 40 24 72 Q42 50 63 49Z"/><path d="M62 42 Q84 46 86 76 Q76 52 61 49Z"/></g>
+  <circle cx="57" cy="47" r="5" fill="#7a4a22"/><circle cx="66" cy="49" r="5" fill="#8d5728"/>
+</svg>
       <svg class="tree xm" viewBox="0 0 70 100" aria-hidden="true">
         <rect x="30" y="86" width="10" height="12" fill="#6d4426"/>
         <path d="M35 44 L5 88 H65Z" fill="#276b2b"/>
@@ -680,6 +801,7 @@
   }
   function photoEmpty(msg) {
     var box = $('photos'); box.innerHTML = ''; photos.cur = null;
+    if (tripActive) photoFrame();
     box.appendChild(el('div', 'ph-empty', msg));
   }
   function nextPhoto(tries) {
@@ -724,6 +846,41 @@
     if (!API) return;
     fetch(apiUrl('&photos=1')).then(function (res) { return res.json(); }).then(onPhotos)
       .catch(function (e) { if (!photos.ids.length) photoEmpty('Couldn’t load photos · retrying'); if (window.console) console.warn(e); });
+  }
+
+  /* ---------- Brazil trip ---------- */
+  var tripActive = false;
+  function tripOn() {
+    var f = params.get('trip');
+    if (f === '0') return false;
+    if (f === '1') return true;
+    if (params.get('xmas') === '1') return false;
+    var t = torontoYMD(), d = t.year * 10000 + t.month * 100 + t.day;
+    return d >= 20261226 && d <= 20270206;
+  }
+  function tripLabel() {
+    var t = torontoYMD();
+    var n = Math.round((Date.UTC(2027, 0, 20) - Date.UTC(t.year, t.month - 1, t.day)) / 864e5);
+    if (n > 1) return n + ' sleeps to Brazil';
+    if (n === 1) return '1 sleep to Brazil';
+    if (n === 0) return 'Boa viagem!';
+    return 'Aproveitem!';
+  }
+  /* wavy black-and-white border for the photo tile (photos are added on top of it) */
+  function photoFrame() {
+    var box = $('photos');
+    if (box.querySelector('.frame')) return;
+    box.insertAdjacentHTML('afterbegin',
+      '<svg class="frame" aria-hidden="true"><defs><pattern id="calcada" width="48" height="16" patternUnits="userSpaceOnUse">' +
+      '<rect width="48" height="16" fill="#f5efe0"/><path d="M0 8 Q12 0 24 8 T48 8" stroke="#17222b" stroke-width="7" fill="none"/>' +
+      '</pattern></defs><rect width="100%" height="100%" fill="url(#calcada)"/></svg>');
+  }
+  function setupTrip() {
+    if (!tripOn()) return;
+    tripActive = true;
+    document.documentElement.classList.add('trip');
+    setText('dlater', tripLabel());
+    photoFrame();
   }
 
   /* ---------- Christmas ---------- */
@@ -803,17 +960,18 @@
     requestAnimationFrame(frame);
   }
   function setupXmas() {
-    if (!xmasOn()) return;
+    if (tripActive || !xmasOn()) return;
     xmasActive = true;
     document.documentElement.classList.add('xmas');
     setText('dlater', xmasLabel());
     buildLights();
     startSnow();
   }
+  setupTrip();
   setupXmas();
 
   tickClock();
-  setInterval(function () { if (xmasActive) setText('dlater', xmasLabel()); }, 60000);
+  setInterval(function () { if (tripActive) setText('dlater', tripLabel()); else if (xmasActive) setText('dlater', xmasLabel()); }, 60000);
   setInterval(tickClock, 15000);
   setInterval(renderCalendar, 60000);   // Today moves with the clock
   setInterval(loadCalendar, CAL_REFRESH_MS);

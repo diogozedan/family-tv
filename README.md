@@ -11,4 +11,6 @@ Living-room TV dashboard: Family calendar (Today, then Coming up), a rotating ph
 
 Christmas theme: on automatically Nov 15 – Jan 6; `?xmas=0` turns it off, `?xmas=1` forces it on.
 
+Brazil trip theme: on until Feb 6 2027 (takes over from Christmas); `?trip=0` turns it off, `?trip=1` forces it on.
+
 Open on the TV: `https://diogozedan.github.io/family-tv/?k=<key>`
